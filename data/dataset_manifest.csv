@@ -1,0 +1,15 @@
+batch,promo_id,brand,promo_name,monthly_price_thb,lifecycle_status,file_format,file_path,effective_from,effective_to,day2_test_case,expected_sync_action,notes
+day1_baseline,TRUE-5G-TOGETHER-399,true,True 5G Together+ 399,399,current_active,md,data/day1_baseline/true_5g_together_399.md,2026-01-01,,baseline,new,Day 1 baseline - Day 2 will remain unchanged
+day1_baseline,TRUE-5G-TOGETHER-499,true,True 5G Together+ 499,499,current_active,md,data/day1_baseline/true_5g_together_499.md,2026-01-01,,baseline,new,Day 1 baseline - Day 2 will amend FUP speed only
+day1_baseline,TRUE-5G-TOGETHER-599,true,True 5G Together+ 599,599,current_active,md,data/day1_baseline/true_5g_together_599.md,2026-01-01,,baseline,new,Day 1 baseline - mid-tier 5G postpaid plan
+day1_baseline,TRUE-5G-MAX-699,true,True 5G Max Speed 699,699,current_active,json,data/day1_baseline/true_5g_max_speed_699.json,2026-01-01,,baseline,new,Day 1 baseline JSON - Day 2 will expire to legacy_active
+day1_baseline,TRUE-4G-EXTRA-399-LEG,true,True 4G Extra Fun 399 (Legacy),399,legacy_active,md,data/day1_baseline/true_4g_extra_fun_399_legacy.md,2024-06-01,2025-12-31,baseline,new,Day 1 legacy plan for COMPARE_UPGRADE stream A
+day1_baseline,DTAC-5G-BETTER-399,dtac,dtac 5G Better+ 399,399,current_active,md,data/day1_baseline/dtac_5g_better_399.md,2026-01-01,,baseline,new,Day 1 baseline - entry 5G postpaid plan
+day1_baseline,DTAC-5G-BETTER-499,dtac,dtac 5G Better+ 499,499,current_active,md,data/day1_baseline/dtac_5g_better_499.md,2026-01-01,,baseline,new,Day 1 baseline - popular 499 THB 5G plan
+day1_baseline,DTAC-5G-BETTER-599,dtac,dtac 5G Better+ 599,599,current_active,md,data/day1_baseline/dtac_5g_better_599.md,2026-01-01,,baseline,new,Day 1 baseline - high-FUP 599 THB 5G plan
+day1_baseline,DTAC-5G-BETTER-699,dtac,dtac 5G Better+ 699,699,current_active,json,data/day1_baseline/dtac_5g_better_699.json,2026-01-01,,baseline,new,Day 1 baseline JSON - top tier 699 THB 5G plan
+day1_baseline,DTAC-GO-NOLIMIT-499-LEG,dtac,dtac Go No Limit 499 (Legacy),499,legacy_active,md,data/day1_baseline/dtac_go_no_limit_499_legacy.md,2024-05-01,2025-12-31,baseline,new,Day 1 legacy plan for COMPARE_UPGRADE stream A
+day2_updates,TRUE-5G-TOGETHER-399,true,True 5G Together+ 399,399,current_active,md,data/day2_updates/true_5g_together_399.md,2026-01-01,,unchanged,skip,All 5 section SHA-256 hashes unchanged - must skip embedding
+day2_updates,TRUE-5G-SUPER-549,true,True 5G Super Value 549,549,current_active,md,data/day2_updates/true_5g_super_value_549.md,2026-02-01,,new_promo,new,Brand new promo added on Day 2 - embed & upsert all 5 sections
+day2_updates,TRUE-5G-TOGETHER-499,true,True 5G Together+ 499,499,current_active,md,data/day2_updates/true_5g_together_499.md,2026-01-01,,partial_amend_fup,partial_upsert,Only fup_and_speed section updated (4 Mbps -> 6 Mbps) - skip 4 sections
+day2_updates,TRUE-5G-MAX-699,true,True 5G Max Speed 699,699,legacy_active,json,data/day2_updates/true_5g_max_speed_699.json,2026-01-01,2026-12-31,expired_to_legacy,expired_to_legacy,Closed for new sign-ups - update lifecycle_status via Qdrant set_payload only

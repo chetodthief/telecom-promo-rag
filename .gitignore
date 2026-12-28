@@ -1,0 +1,28 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyc
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local Vector DB & SQLite runtime files
+qdrant_db/
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+
+# OS generated files
+Thumbs.db
+Desktop.ini
+.DS_Store

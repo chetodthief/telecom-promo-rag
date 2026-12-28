@@ -1,0 +1,367 @@
+{
+  "$defs": {
+    "PromoSpecs": {
+      "additionalProperties": false,
+      "description": "Structured numeric specifications for telecom promotion filtering and comparison.",
+      "properties": {
+        "monthly_price_thb": {
+          "description": "ค่าบริการรายเดือน (บาท/เดือน ไม่รวม VAT 7%)",
+          "examples": [
+            499
+          ],
+          "exclusiveMinimum": 0,
+          "title": "Monthly Price Thb",
+          "type": "integer"
+        },
+        "vat_excluded": {
+          "default": true,
+          "description": "ระบุว่าราคายังไม่รวมภาษีมูลค่าเพิ่ม 7% หรือไม่",
+          "title": "Vat Excluded",
+          "type": "boolean"
+        },
+        "data_quota_gb": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ปริมาณอินเทอร์เน็ตความเร็วสูงสุด (GB); None หากเป็นเน็ตไม่อั้นความเร็วคงที่",
+          "examples": [
+            40.0
+          ],
+          "title": "Data Quota Gb"
+        },
+        "is_unlimited_data": {
+          "default": true,
+          "description": "ใช้งานอินเทอร์เน็ตต่อเนื่องได้ไม่จำกัด (ติด FUP เมื่อครบโควต้า) หรือไม่",
+          "title": "Is Unlimited Data",
+          "type": "boolean"
+        },
+        "max_speed_mbps": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ความเร็วอินเทอร์เน็ตสูงสุด 5G/4G (Mbps)",
+          "examples": [
+            1000.0
+          ],
+          "title": "Max Speed Mbps"
+        },
+        "fup_speed_mbps": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ความเร็วต่อเนื่องหลังใช้ครบโควต้า FUP (หน่วย Mbps)",
+          "examples": [
+            4.0
+          ],
+          "title": "Fup Speed Mbps"
+        },
+        "fup_speed_kbps": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ความเร็วต่อเนื่อง FUP (หน่วย Kbps เช่น 384 หรือ 4000 เพื่อความแม่นยำ)",
+          "examples": [
+            4000
+          ],
+          "title": "Fup Speed Kbps"
+        },
+        "voice_minutes": {
+          "default": 0,
+          "description": "สิทธิ์โทรฟรีทุกเครือข่าย (นาที/รอบบิล)",
+          "examples": [
+            250
+          ],
+          "minimum": 0,
+          "title": "Voice Minutes",
+          "type": "integer"
+        },
+        "wifi_included": {
+          "default": true,
+          "description": "สิทธิ์ใช้งาน WiFi ฟรีไม่จำกัดหรือไม่",
+          "title": "Wifi Included",
+          "type": "boolean"
+        },
+        "contract_months": {
+          "default": 12,
+          "description": "ระยะเวลาสัญญาการใช้งานขั้นต่ำ (เดือน)",
+          "examples": [
+            12
+          ],
+          "minimum": 0,
+          "title": "Contract Months",
+          "type": "integer"
+        },
+        "early_termination_fee_thb": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ค่าปรับกรณียกเลิกสัญญาก่อนกำหนด (บาท) ตามเงื่อนไขดอกจัน",
+          "examples": [
+            1500
+          ],
+          "title": "Early Termination Fee Thb"
+        },
+        "excess_call_rate_thb_per_min": {
+          "default": 1.5,
+          "description": "อัตราค่าโทรส่วนเกินทุกเครือข่าย (บาท/นาที)",
+          "minimum": 0,
+          "title": "Excess Call Rate Thb Per Min",
+          "type": "number"
+        },
+        "sms_rate_thb": {
+          "default": 2.5,
+          "description": "อัตราค่าบริการ SMS (บาท/ข้อความ)",
+          "minimum": 0,
+          "title": "Sms Rate Thb",
+          "type": "number"
+        }
+      },
+      "required": [
+        "monthly_price_thb"
+      ],
+      "title": "PromoSpecs",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Qdrant payload & registry metadata schema for a section-level promotion chunk.",
+  "properties": {
+    "chunk_id": {
+      "description": "รหัสเฉพาะของ Chunk รูปแบบ {promo_id}::{section_type}",
+      "examples": [
+        "TRUE-5G-TOGETHER-499::fup_and_speed"
+      ],
+      "minLength": 3,
+      "title": "Chunk Id",
+      "type": "string"
+    },
+    "promo_id": {
+      "description": "รหัสอ้างอิงหลักของแพ็กเกจ (Canonical Promotion ID)",
+      "examples": [
+        "TRUE-5G-TOGETHER-499"
+      ],
+      "minLength": 3,
+      "title": "Promo Id",
+      "type": "string"
+    },
+    "promo_name": {
+      "description": "ชื่อแพ็กเกจภาษาไทย/อังกฤษสำหรับแสดงผล",
+      "examples": [
+        "True 5G Together+ 499"
+      ],
+      "minLength": 2,
+      "title": "Promo Name",
+      "type": "string"
+    },
+    "brand": {
+      "description": "แบรนด์ผู้ให้บริการ: true หรือ dtac",
+      "enum": [
+        "true",
+        "dtac"
+      ],
+      "title": "Brand",
+      "type": "string"
+    },
+    "plan_tier": {
+      "description": "กลุ่มแพ็กเกจ เช่น postpaid_5g, postpaid_4g_legacy",
+      "examples": [
+        "postpaid_5g"
+      ],
+      "minLength": 2,
+      "title": "Plan Tier",
+      "type": "string"
+    },
+    "lifecycle_status": {
+      "description": "สถานะวงจรชีวิตแพ็กเกจ (จำกัด 3 ค่า: current_active, legacy_active, archived)",
+      "enum": [
+        "current_active",
+        "legacy_active",
+        "archived"
+      ],
+      "title": "Lifecycle Status",
+      "type": "string"
+    },
+    "doc_version": {
+      "default": 1,
+      "description": "หมายเลขเวอร์ชันของเอกสารแพ็กเกจที่เพิ่มขึ้นทุกครั้งที่มีการอัปเดต",
+      "minimum": 1,
+      "title": "Doc Version",
+      "type": "integer"
+    },
+    "effective_from": {
+      "description": "วันที่แพ็กเกจเริ่มมีผลบังคับใช้ (ISO YYYY-MM-DD)",
+      "format": "date",
+      "title": "Effective From",
+      "type": "string"
+    },
+    "effective_to": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "วันที่แพ็กเกจสิ้นสุดการสมัครใหม่หรือหมดอายุ (None หากยังเปิดขาย)",
+      "title": "Effective To"
+    },
+    "ingested_at": {
+      "description": "วันเวลาที่นำเข้าหรือซิงก์ข้อมูลล่าสุด (UTC ISO 8601)",
+      "format": "date-time",
+      "title": "Ingested At",
+      "type": "string"
+    },
+    "section_type": {
+      "description": "หมวดย่อยคงที่ 5 หมวด: overview, price_and_net, fup_and_speed, privileges, fineprint",
+      "enum": [
+        "overview",
+        "price_and_net",
+        "fup_and_speed",
+        "privileges",
+        "fineprint"
+      ],
+      "title": "Section Type",
+      "type": "string"
+    },
+    "section_title": {
+      "description": "หัวข้อภาษาไทยของ Section นั้นๆ",
+      "examples": [
+        "ความเร็วและเงื่อนไข FUP"
+      ],
+      "minLength": 2,
+      "title": "Section Title",
+      "type": "string"
+    },
+    "section_sha256": {
+      "description": "ค่าแฮช SHA-256 (64 ตัวอักษรฐานสิบหก) ของข้อความเฉพาะ Section นี้",
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Section Sha256",
+      "type": "string"
+    },
+    "doc_sha256": {
+      "description": "ค่าแฮช SHA-256 ของไฟล์ต้นฉบับทั้งเอกสาร",
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Doc Sha256",
+      "type": "string"
+    },
+    "has_fineprint_asterisk": {
+      "default": false,
+      "description": "ระบุว่า Section นี้มีเงื่อนไขดอกจัน (*, **) แฝงอยู่หรือไม่",
+      "title": "Has Fineprint Asterisk",
+      "type": "boolean"
+    },
+    "monthly_price_thb": {
+      "description": "ราคาต่อเดือน (บาท) ระดับ Top-level เพื่อทำ Range Filter (±100–200 บาท) ใน Qdrant",
+      "exclusiveMinimum": 0,
+      "title": "Monthly Price Thb",
+      "type": "integer"
+    },
+    "specs": {
+      "$ref": "#/$defs/PromoSpecs",
+      "description": "รายละเอียดตัวเลขสเปกของแพ็กเกจสำหรับการเปรียบเทียบแบบมีโครงสร้าง"
+    },
+    "source_file": {
+      "description": "พาธสัมพัทธ์แบบ POSIX ของไฟล์ต้นทาง เช่น data/day1_baseline/true_5g_together_499.md",
+      "minLength": 3,
+      "title": "Source File",
+      "type": "string"
+    },
+    "source_url": {
+      "description": "ลิงก์หน้าโปรโมชันสาธารณะหรือ URL จำลองสำหรับอ้างอิง",
+      "minLength": 8,
+      "title": "Source Url",
+      "type": "string"
+    },
+    "citation_label": {
+      "description": "ป้ายอ้างอิงมาตรฐานสำหรับให้ LLM ระบุในคำตอบ",
+      "examples": [
+        "[TRUE-5G-TOGETHER-499 | fup_and_speed | v1]"
+      ],
+      "minLength": 3,
+      "title": "Citation Label",
+      "type": "string"
+    },
+    "heading_anchor": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Anchor หรือชื่อ Section ภายในไฟล์ต้นทาง",
+      "title": "Heading Anchor"
+    }
+  },
+  "required": [
+    "chunk_id",
+    "promo_id",
+    "promo_name",
+    "brand",
+    "plan_tier",
+    "lifecycle_status",
+    "effective_from",
+    "section_type",
+    "section_title",
+    "section_sha256",
+    "doc_sha256",
+    "monthly_price_thb",
+    "specs",
+    "source_file",
+    "source_url",
+    "citation_label"
+  ],
+  "title": "PromoChunkMetadata",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://telecom-promo-rag.local/schemas/metadata_schema.json",
+  "x-project": "True/dtac Enterprise Promotion RAG",
+  "x-phase": "T1",
+  "x-required-sections": [
+    "overview",
+    "price_and_net",
+    "fup_and_speed",
+    "privileges",
+    "fineprint"
+  ]
+}

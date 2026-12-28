@@ -1,0 +1,19 @@
+[project]
+name = "telecom-promo-rag"
+version = "0.1.0"
+description = "True/dtac Enterprise Promotion RAG - Phase T1 Foundation (Schema, SQLite Registry, Architecture, and Sample Dataset)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.8.0",
+    "python-dotenv>=1.0.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
